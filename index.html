@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Smart Crop Advisory</title>
+    <style>
+        body {
+            font-family: Arial;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 8px;
+            margin: 5px 0 15px;
+        }
+
+        button {
+            background: green;
+            color: white;
+            padding: 10px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f0f0f0;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>🌾 Smart Crop Advisory System</h1>
+
+    <form id="farmForm">
+        <label>Crop Type:</label>
+        <select name="Crop_Type">
+            <option>Wheat</option>
+            <option>Rice</option>
+            <option>Maize</option>
+            <option>Cotton</option>
+            <option>Potato</option>
+            <option>Sugarcane</option>
+        </select>
+
+        <label>Soil Type:</label>
+        <select name="Soil_Type">
+            <option>Clay</option>
+            <option>Sandy</option>
+            <option>Silt</option>
+            <option>Loamy</option>
+        </select>
+
+        <label>Nitrogen (mg/kg):</label>
+        <input type="number" name="Nitrogen_Level" value="50">
+
+        <label>Phosphorus (mg/kg):</label>
+        <input type="number" name="Phosphorus_Level" value="40">
+
+        <label>Potassium (mg/kg):</label>
+        <input type="number" name="Potassium_Level" value="60">
+
+        <label>Soil pH:</label>
+        <input type="number" step="0.1" name="Soil_pH" value="6.5">
+
+        <label>Soil Moisture (%):</label>
+        <input type="number" step="0.1" name="Soil_Moisture" value="35">
+
+        <button type="submit">Get Recommendation</button>
+    </form>
+
+    <div id="result" class="result" style="display:none;"></div>
+
+    <script>
+        document.getElementById('farmForm').onsubmit = async (e) => {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+            const data = Object.fromEntries(formData.entries());
+
+            // Add default values for missing fields
+            data.Temperature = 25;
+            data.Humidity = 70;
+            data.Rainfall = 1200;
+            data.Organic_Carbon = 0.5;
+            data.Crop_Growth_Stage = "Vegetative";
+            data.Season = "Kharif";
+            data.Irrigation_Type = "Canal";
+            data.Previous_Crop = "Wheat";
+            data.Region = "North";
+
+            const response = await fetch('http://localhost:8000/predict', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            });
+
+            const result = await response.json();
+            document.getElementById('result').innerHTML = `
+                <h3>✅ Recommendations</h3>
+                <p><strong>Fertilizer:</strong> ${result.recommendations.fertilizer}</p>
+                <p><strong>Irrigation:</strong> ${result.recommendations.irrigation_advice}</p>
+                <p><strong>Soil Health:</strong> pH ${result.recommendations.soil_health.pH}, 
+                Moisture ${result.recommendations.soil_health.moisture}%</p>
+            `;
+            document.getElementById('result').style.display = 'block';
+        };
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,33 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# PyTorch and Machine Learning Models
+*.pth
+*.pkl
+*.h5
+*.onnx
+
+# Datasets and imagery
+dataset/
+*.png
+*.jpg
+*.jpeg
+
+# Environments
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# Flask instance folder (contains local database)
+instance/
+*.db
+*.sqlite3
+
+# VS Code settings
+.vscode/

@@ -1,0 +1,10 @@
+{
+  "model_name": "efficientnet_b3",
+  "num_classes": 12,
+  "img_size": 224,
+  "best_accuracy": 87.26114649681529,
+  "total_epochs": 15,
+  "training_time_minutes": 109.67,
+  "trainable_params": 11489332,
+  "total_params": 11489332
+}
